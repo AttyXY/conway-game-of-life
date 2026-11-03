@@ -1,5 +1,14 @@
 import argparse
 import copy
+import curses
+
+import sys
+import time
+
+CLEAR_SCREEN = "\033[H\033[2J"
+HIDE_CURSOR = "\033[?25l"
+SHOW_CURSOR = "\033[?25h"
+
 
 class Conway:
     def __init__(self, width: int, height: int, grid: list[list[int]]):
@@ -57,25 +66,6 @@ class Conway:
 
 
 
-def get_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="")
-    parser.add_argument(
-        "--width",
-        default=5,
-    )
-    parser.add_argument(
-        "--height",
-        default=5,
-    )
-    return parser
-
-import sys
-import time
-
-CLEAR_SCREEN = "\033[H\033[2J"
-HIDE_CURSOR = "\033[?25l"
-SHOW_CURSOR = "\033[?25h"
-
 def animate(conway: Conway, steps: int, delay: float = 0.1) -> None:
     sys.stdout.write(HIDE_CURSOR)
     try:
@@ -89,7 +79,6 @@ def animate(conway: Conway, steps: int, delay: float = 0.1) -> None:
         sys.stdout.flush()
 
 
-import curses
 
 def edit_grid(stdscr, width: int, height: int) -> list[list[int]]:
     grid = [[0 for _ in range(height)] for _ in range(width)]
@@ -114,7 +103,17 @@ def edit_grid(stdscr, width: int, height: int) -> list[list[int]]:
         elif key in (10, 13):
             return grid
 
-# in main():
+def get_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="")
+    parser.add_argument(
+        "--width",
+        default=5,
+    )
+    parser.add_argument(
+        "--height",
+        default=5,
+    )
+    return parser
 
 
 def main() -> None:
