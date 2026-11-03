@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# set -ex
+
+ruff check . --fix
+ruff format .
+uv run ty check
+
+python -m doctest main.py
+
+uv run pytest -vvs --log-level=INFO --cov=. --cov-report=html --cov-report=term-missing --cov-branch 2>&1
+pytest_exit_status=$?
+if [ "$pytest_exit_status" = 5 ]; then
+  echo "No tests collected. Exiting with 0 (instead of 5)."
+  exit 0
+fi
+exit "$pytest_exit_status"
+
+set +ex
